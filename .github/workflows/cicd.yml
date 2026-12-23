@@ -39,7 +39,7 @@ jobs:
           run: uv run --locked pytest
     
     build-and-publish:
-        needs: [build, build-and-test] # only runs if the image builds and the tests pass        
+        needs: [docker-build, build-and-test] # only runs if the image builds and the tests pass        
         if: github.event_name == 'push' # don't publish from pull requests        
         runs-on: ubuntu-latest
 

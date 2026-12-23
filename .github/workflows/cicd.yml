@@ -10,6 +10,16 @@ permissions:
   contents: read        
 
 jobs:
+    build: # checks that the Dockerfile builds; the image is not published
+        runs-on: ubuntu-latest 
+        
+        steps:
+          - name: Checkout code
+            uses: actions/checkout@v7
+
+          - name: Build the docker image
+            run: docker build . --file Dockerfile --tag workflow-test:$(date +%s)
+
     build-and-test: 
         runs-on: ubuntu-latest 
     
@@ -29,7 +39,7 @@ jobs:
           run: uv run --locked pytest
     
     build-and-publish:
-        needs: build-and-test # only runs if the tests pass
+        needs: [build, build-and-test] # only runs if the image builds and the tests pass        
         if: github.event_name == 'push' # don't publish from pull requests        
         runs-on: ubuntu-latest
 

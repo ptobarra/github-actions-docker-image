@@ -94,4 +94,4 @@ To publish from your own fork, enable GitHub Actions and add two repository secr
 
 ## Author
 
-**ptobarra** · [GitHub](https://github.com/ptobarra) · [Docker Hub](https://hub.docker.com/u/ptobarra)
+**Pedro Tobarra** · [LinkedIn](https://www.linkedin.com/in/ptobarra/) · [GitHub](https://github.com/ptobarra) · [Docker Hub](https://hub.docker.com/u/ptobarra)
